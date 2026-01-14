@@ -1,5 +1,7 @@
-import axios from "axios"
+import axios from "axios";
 
-export default axios.create({
-    baseURL: import.meta.env.VITE_BACKEND_URL,
-})
+const api = axios.create({
+  baseURL: import.meta.env.VITE_BACKEND_URL,
+});
+
+export default api;

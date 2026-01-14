@@ -12,4 +12,5 @@ import com.url.shortner.models.User;
 public interface UrlMappingRepository extends JpaRepository<UrlMapping, Long> {
     UrlMapping findByShortUrl(String shortUrl);
     List<UrlMapping> findByUser(User user);
+    List<UrlMapping> findByUserUsername(String username);
 }

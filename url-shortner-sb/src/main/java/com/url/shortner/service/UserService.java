@@ -40,7 +40,7 @@ public class UserService {
         SecurityContextHolder.getContext().setAuthentication(authentication);
         UserDetailsImpl userDetails = (UserDetailsImpl) authentication.getPrincipal();
         String jwt = jwtUtils.generateToken(userDetails);
-        return new JwtAuthenticationResponse("Bearer " + jwt);
+        return new JwtAuthenticationResponse(jwt);
     }
 
     public User findByUsername(String name) {

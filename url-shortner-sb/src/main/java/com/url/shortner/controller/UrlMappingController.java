@@ -4,12 +4,15 @@ import java.util.List;
 import java.util.Map;
 import java.security.Principal;
 
+import org.jspecify.annotations.Nullable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.url.shortner.dto.UrlMappingDTO;
@@ -43,4 +46,37 @@ public class UrlMappingController {
         List<UrlMappingDTO> urls = urlMappingService.getMyUrlsByUser(user);
         return ResponseEntity.ok(urls);
     }
+
+
+    @GetMapping("/totalClicks")
+    @PreAuthorize("hasRole('USER')")
+    public ResponseEntity<@Nullable Object> getTotalClicks(
+        Principal principal,
+        @RequestParam String startDate,
+        @RequestParam String endDate) {
+        return ResponseEntity.ok(
+            urlMappingService.getTotalClicks(
+                principal.getName(), startDate, endDate
+            )
+        );
+    }
+
+
+    @GetMapping("/analytics/{shortCode}")
+    @PreAuthorize("hasRole('USER')")
+    public ResponseEntity<?> getUrlAnalytics(
+        @PathVariable String shortCode,
+        @RequestParam String startDate,
+        @RequestParam String endDate,
+        Principal principal) {
+        return ResponseEntity.ok(
+            urlMappingService.getUrlAnalytics(
+                principal.getName(),
+                shortCode,
+                startDate,
+                endDate
+            )
+        );
+    }
 }
+

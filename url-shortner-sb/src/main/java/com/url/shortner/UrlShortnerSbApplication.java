@@ -11,3 +11,7 @@ public class UrlShortnerSbApplication {
 	}
 
 }
+
+//package run ke liye
+//mvn clean package
+//java -jar target/url-shortner-sb-0.0.1-SNAPSHOT.jar

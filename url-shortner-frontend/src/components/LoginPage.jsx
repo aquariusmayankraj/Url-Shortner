@@ -4,7 +4,7 @@ import TextField from './TextField'
 import { Link, useNavigate } from 'react-router-dom'
 import { toast } from 'react-hot-toast'
 import api from '../api/api'
-import { useStoreContext } from '../contextApi/contextApi'
+import { useStoreContext } from "../contextApi/ContextApi";
 
 const LoginPage = () => {
   const navigate = useNavigate()
@@ -23,23 +23,59 @@ const LoginPage = () => {
     mode: "onTouched"
   });
 
-  const loginHandler = async (data) => {
-    setLoader(true)
-    try {
-      const { data: response } = await api.post("/api/auth/public/login", data)
-      console.log(response.token)
-      setToken(response.token)
-      localStorage.setItem("JWT_TOKEN", JSON.stringify(response.token))
-      toast.success("Login successful")
-      reset()
-      navigate("/dashboard")
-    } catch (error) {
-      console.log(error)
-      toast.error("Login failed")
-    } finally {
-      setLoader(false)
+
+const loginHandler = async (data) => {
+  setLoader(true);
+
+  try {
+    const { data: response } = await api.post(
+      "/api/auth/public/login",
+      data
+    );
+
+    const token = response?.token;
+
+    if (!token) {
+      throw new Error("Token not received");
     }
-  };
+
+    // ✅ Store token for refresh-safe session
+    sessionStorage.setItem("JWT_TOKEN", token);
+
+    // ✅ Update context (for current app state)
+    setToken(token);
+
+    toast.success("Login successful");
+
+    reset();
+    navigate("/dashboard");
+  } catch (error) {
+    console.error("Login error:", error);
+    toast.error("Invalid username or password");
+  } finally {
+    setLoader(false);
+  }
+};
+
+
+
+  // const loginHandler = async (data) => {
+  //   setLoader(true)
+  //   try {
+  //     const { data: response } = await api.post("/api/auth/public/login", data)
+  //     console.log(response.token)
+  //     setToken(response.token)
+  //     localStorage.setItem("JWT_TOKEN", JSON.stringify(response.token))
+  //     toast.success("Login successful")
+  //     reset()
+  //     navigate("/dashboard")
+  //   } catch (error) {
+  //     console.log(error)
+  //     toast.error("Login failed")
+  //   } finally {
+  //     setLoader(false)
+  //   }
+  // };
 
   return (
     <div className='min-h-[calc(100vh-64px)] flex justify-center items-center'>

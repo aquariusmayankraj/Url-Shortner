@@ -4,12 +4,11 @@ import Card from './Card';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import LogoMarquee from "./LogoMarquee";
-import { useStoreContext } from '../contextApi/contextApi'
+import { useStoreContext } from '../contextApi/ContextApi'
 
 const LandingPage = () => {
   const navigate = useNavigate();
   const {token} = useStoreContext()
-  console.log("token from landing page"+ token)
   
   const dashboardNavigateHeadler = () => {
     
